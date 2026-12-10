@@ -64,8 +64,8 @@ Fiind un proiect frontend static, nu necesită instalare de dependențe:
 
 Proiectul are două niveluri de teste (Jest, rulate cu `jsdom`):
 
-- **Unit tests** (`tests/unit/`) — testează module izolate: conversia valutară, cache-ul și fallback-ul offline, favoritele, filtrarea monedelor, debounce.
-- **Integration tests** (`tests/integration/`) — testează fluxuri care combină mai multe module: `config.js` → `rate-cache.js` → `currency-utils.js` (fetch, cache, conversie offline), favorite → filtrarea listei, input → debounce → conversie.
+- **Unit tests** (`tests/unit/`, 5 teste) — conversia valutară, debounce, favorite și logica de vânzare din portofel.
+- **Integration tests** (`tests/integration/`, 5 teste) — fluxuri care combină mai multe module: `config.js` → `rate-cache.js` → `currency-utils.js` (fetch, cache, offline), lista de monede cu favorite, și portofelul cu cursuri istorice și curente.
 
 ```bash
 npm install        # instalează Jest și activează hook-ul de pre-push
