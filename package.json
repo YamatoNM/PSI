@@ -8,7 +8,7 @@
     "test:integration": "npm test -- tests/integration",
     "test:watch": "npm test -- --watch",
     "test:coverage": "npm test -- --coverage",
-    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
+    "prepare": "node scripts/setup-hooks.mjs"
   },
   "devDependencies": {
     "@jest/globals": "^30.1.3",
