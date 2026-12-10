@@ -3,7 +3,7 @@ import {
   cacheRates,
   fetchRatesWithFallback,
   readCachedRates,
-} from "../rate-cache.js";
+} from "../../rate-cache.js";
 
 const rates = { usd: 1, eur: 0.92 };
 

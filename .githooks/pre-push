@@ -1,0 +1,12 @@
+#!/bin/sh
+# Runs the full test suite (unit + integration) before every push.
+# If any test fails, the push is aborted.
+
+echo "pre-push: running tests..."
+if ! npm test --silent; then
+  echo ""
+  echo "pre-push: tests FAILED - push aborted. Fix the tests and try again."
+  exit 1
+fi
+echo "pre-push: all tests passed."
+exit 0

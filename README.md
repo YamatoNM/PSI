@@ -57,12 +57,21 @@ Fiind un proiect frontend static, nu necesită instalare de dependențe:
 
 ## 🧪 Testare
 
-Testele unitare acoperă logica de conversie, cache/fallback offline, favorite și filtrarea monedelor. Pentru a le rula (dacă e configurat Jest):
+Proiectul are două niveluri de teste (Jest, rulate cu `jsdom`):
+
+- **Unit tests** (`tests/unit/`) — testează module izolate: conversia valutară, cache-ul și fallback-ul offline, favoritele, filtrarea monedelor, debounce.
+- **Integration tests** (`tests/integration/`) — testează fluxuri care combină mai multe module: `config.js` → `rate-cache.js` → `currency-utils.js` (fetch, cache, conversie offline), favorite → filtrarea listei, input → debounce → conversie.
 
 ```bash
-npm install
-npm test
+npm install        # instalează Jest și activează hook-ul de pre-push
+npm test           # toate testele
+npm run test:unit
+npm run test:integration
 ```
+
+### Hook de pre-push
+
+Fișierul `.githooks/pre-push` rulează toate testele înainte de fiecare `git push`. Dacă un test eșuează, push-ul este anulat. Hook-ul este activat automat de `npm install` (setează `core.hooksPath` la `.githooks`).
 
 ## 🌐 Despre API
 

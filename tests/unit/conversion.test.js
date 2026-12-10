@@ -1,4 +1,4 @@
-import { convertCurrency, calculateReverseRate } from "../currency-utils.js";
+import { convertCurrency, calculateReverseRate } from "../../currency-utils.js";
 
 describe("Test 1 — currency conversion", () => {
   const rates = { USD: 1, EUR: 1.2345, GBP: 0.8 };

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { debounce } from "../debounce.js";
+import { debounce } from "../../debounce.js";
 
 describe("Test 5 — amount debounce", () => {
   beforeEach(() => {

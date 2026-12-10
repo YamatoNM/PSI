@@ -4,7 +4,7 @@ import {
   removeFavorite,
   saveFavorites,
   toggleFavorite,
-} from "../favorites.js";
+} from "../../favorites.js";
 
 class MapStorage {
   constructor() {

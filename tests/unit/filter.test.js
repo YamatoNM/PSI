@@ -1,5 +1,5 @@
-import { filterCurrencyMap } from "../currency-list.js";
-import { CURRENT_ISO_CURRENCIES } from "../config.js";
+import { filterCurrencyMap } from "../../currency-list.js";
+import { CURRENT_ISO_CURRENCIES } from "../../config.js";
 
 const activeCodes = CURRENT_ISO_CURRENCIES;
 const defaults = ["EUR", "USD", "GBP", "RON"];
