@@ -40,3 +40,16 @@ export const CURRENT_ISO_CURRENCIES = [
   "xof", "xpf", "xdr", "yer", "zar", "zmw", "zwg",
   "xau", "xag", "xpt", "xpd",
 ];
+
+// ------------------------------------------------------------
+//  Cryptocurrency tickers available in the investment wallet.
+//  Codes come from the same API; if a code has no price the wallet
+//  asks for the price manually instead of failing.
+// ------------------------------------------------------------
+export const CRYPTO_CODES = [
+  "btc", "eth", "usdt", "usdc", "bnb", "xrp", "sol", "ada",
+  "doge", "ltc", "trx", "dot", "avax", "link", "xmr",
+];
+
+// Everything the wallet can hold: fiat + precious metals + crypto.
+export const WALLET_ASSET_CODES = [...CURRENT_ISO_CURRENCIES, ...CRYPTO_CODES];

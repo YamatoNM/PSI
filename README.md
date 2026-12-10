@@ -22,6 +22,7 @@ Aplicație web simplă și modernă de conversie valutară, construită în cadr
 - **Animație la actualizarea rezultatului** (count-up/count-down).
 - **Filtrare monede inexistente** — codurile valutare istorice/desființate (ex: ITL, ROL, DEM) sunt excluse automat din liste.
 - Input cu **debounce**, pentru performanță la tastare rapidă.
+- **Portofel investițional** (`wallet.html`): achiziții în monede fiat, metale prețioase și cripto, cu data și cantitatea; prețul de achiziție se ia automat din cursul zilei alese și poate fi modificat; vânzare, schimb într-o altă valoare, istoric; valoarea totală într-o valută de referință aleasă; export/import JSON.
 
 ## 🛠️ Tehnologii folosite
 
@@ -37,6 +38,10 @@ Aplicație web simplă și modernă de conversie valutară, construită în cadr
 ├── style.css       # stiluri și animații
 ├── script.js       # logica aplicației (fetch, conversie, favorite, cache)
 ├── config.js       # constante pentru URL-urile API-ului
+├── wallet.html     # pagina portofelului investițional
+├── wallet.js       # UI portofel
+├── wallet-logic.js # calcule portofel (achiziții, FIFO, schimb, valoare, import/export)
+├── wallet-api.js   # cursuri curente și istorice pentru portofel
 └── README.md
 ```
 

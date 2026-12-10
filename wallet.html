@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofel investițional</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="wallet.css" />
+</head>
+<body>
+  <main class="card wallet">
+    <p class="back"><a href="index.html">← Convertor</a></p>
+    <h1>Portofel investițional</h1>
+
+    <!-- Summary: reference currency and total value -->
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="sr-only">Sumar</h2>
+      <div class="field">
+        <label for="ref">Valuta de referință</label>
+        <select id="ref"></select>
+      </div>
+      <p class="total-label">Valoare totală</p>
+      <p class="total" id="total" aria-live="polite">—</p>
+      <p class="warn" id="price-warn" hidden></p>
+    </section>
+
+    <!-- Holdings with sell / swap actions -->
+    <section class="block" aria-labelledby="holdings-title">
+      <h2 id="holdings-title">Dețineri</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Activ</th><th scope="col">Cantitate</th><th scope="col">Valoare</th><th scope="col"><span class="sr-only">Acțiuni</span></th></tr>
+          </thead>
+          <tbody id="holdings"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="holdings-empty">Nu ai încă niciun activ. Adaugă o achiziție mai jos.</p>
+
+      <!-- Sell / swap panel, opened from a holding row -->
+      <form id="action-form" class="panel" hidden>
+        <h3 id="action-title"></h3>
+        <div class="grid">
+          <div class="field">
+            <label for="action-amount">Cantitate</label>
+            <input type="number" id="action-amount" step="any" min="0" required />
+          </div>
+          <div class="field">
+            <label for="action-date">Data</label>
+            <input type="date" id="action-date" required />
+          </div>
+          <div class="field" id="action-target-field">
+            <label for="action-target">Primești</label>
+            <select id="action-target"></select>
+          </div>
+          <div class="field">
+            <label for="action-price" id="action-price-label">Preț</label>
+            <input type="number" id="action-price" step="any" min="0" required />
+          </div>
+        </div>
+        <div class="buttons">
+          <button type="submit" class="btn primary" id="action-submit">Confirmă</button>
+          <button type="button" class="btn" id="action-cancel">Renunță</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Add a purchase -->
+    <section class="block" aria-labelledby="buy-title">
+      <h2 id="buy-title">Adaugă achiziție</h2>
+      <form id="buy-form" class="panel">
+        <div class="grid">
+          <div class="field">
+            <label for="buy-asset">Activ</label>
+            <select id="buy-asset" required></select>
+          </div>
+          <div class="field">
+            <label for="buy-amount">Cantitate</label>
+            <input type="number" id="buy-amount" step="any" min="0" required />
+          </div>
+          <div class="field">
+            <label for="buy-date">Data achiziției</label>
+            <input type="date" id="buy-date" required />
+          </div>
+          <div class="field">
+            <label for="buy-cost-currency">Valuta prețului</label>
+            <select id="buy-cost-currency"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="buy-price">Preț unitar</label>
+          <input type="number" id="buy-price" step="any" min="0" required />
+          <p class="hint" id="buy-price-hint" aria-live="polite">Se completează automat cu cursul din ziua aleasă; îl poți modifica.</p>
+        </div>
+        <div class="buttons">
+          <button type="submit" class="btn primary">Adaugă în portofel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Purchase lots -->
+    <section class="block" aria-labelledby="lots-title">
+      <h2 id="lots-title">Achiziții</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Data</th><th scope="col">Activ</th><th scope="col">Cantitate</th><th scope="col">Preț unitar</th><th scope="col">Cost total</th><th scope="col"><span class="sr-only">Acțiuni</span></th></tr>
+          </thead>
+          <tbody id="lots"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sales and swaps -->
+    <section class="block" aria-labelledby="sales-title">
+      <h2 id="sales-title">Istoric vânzări și schimburi</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Data</th><th scope="col">Operație</th><th scope="col">Detalii</th></tr>
+          </thead>
+          <tbody id="sales"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="sales-empty">Încă nu ai vânzări sau schimburi.</p>
+    </section>
+
+    <!-- Backup -->
+    <section class="block" aria-labelledby="data-title">
+      <h2 id="data-title">Salvare și import</h2>
+      <p class="hint">Datele se păstrează în acest browser. Poți descărca un fișier JSON ca să le muți pe alt dispozitiv.</p>
+      <div class="buttons">
+        <button type="button" class="btn" id="export">Descarcă JSON</button>
+        <label class="btn file-btn">
+          Importă JSON
+          <input type="file" id="import" accept="application/json,.json" hidden />
+        </label>
+      </div>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script type="module" src="wallet.js"></script>
+</body>
+</html>

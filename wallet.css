@@ -1,0 +1,171 @@
+/* Styles specific to the investment wallet page. Base look comes from style.css. */
+
+.wallet {
+  max-width: 920px;
+  text-align: left;
+}
+
+.wallet h1 { text-align: center; }
+
+.back { font-size: 0.9rem; margin-bottom: 0.5rem; }
+.back a { color: var(--focus); }
+
+.wallet h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+}
+
+.wallet h3 { font-size: 0.95rem; margin-bottom: 0.75rem; }
+
+.summary {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  max-width: 320px;
+}
+
+.total-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.5rem;
+}
+
+.total {
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.block {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-glass);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.9rem;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+}
+
+.panel[hidden] { display: none; }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.5rem 0.4rem;
+  border-bottom: 1px solid var(--border-glass);
+  vertical-align: middle;
+}
+
+th {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+td.num { text-align: right; }
+
+.btn {
+  font: inherit;
+  font-size: 0.88rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  cursor: pointer;
+  transition: background var(--ease);
+}
+
+.btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+.btn.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-contrast);
+}
+
+.btn.small { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+
+.btn.danger { color: var(--error-text); }
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.file-btn { display: inline-block; }
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.check input { width: auto; }
+
+.hint {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+.empty { font-size: 0.9rem; color: var(--muted); margin-top: 0.75rem; }
+.empty[hidden] { display: none; }
+
+.warn {
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  font-size: 0.88rem;
+}
+
+.warn[hidden] { display: none; }
+
+.status {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  min-height: 1.2em;
+}
+
+.status.error { color: var(--error-text); }
+
+.nav-link { text-align: center; margin-top: 1rem; font-size: 0.9rem; }
+.nav-link a { color: var(--focus); }
