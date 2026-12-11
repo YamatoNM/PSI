@@ -23,12 +23,26 @@ const DEFAULT_REFERENCE = "EUR";
 const METALS = ["xau", "xag", "xpt", "xpd"];
 const FIAT = CURRENT_ISO_CURRENCIES.filter((c) => !METALS.includes(c));
 
-// Option groups shown in the asset dropdowns.
-const ASSET_GROUPS = [
-  ["Monede", FIAT],
+// Major currencies get their own group; the rest of the fiat list is "Alte valute".
+const BASE_CURRENCIES = ["usd", "eur", "gbp", "ron", "chf", "jpy", "cad", "aud"];
+
+// Asset categories, in display order. Used by the dropdowns and the holdings table.
+const CATEGORIES = [
+  ["Valute de bază", BASE_CURRENCIES],
+  ["Alte valute", FIAT.filter((c) => !BASE_CURRENCIES.includes(c))],
   ["Metale prețioase", METALS],
   ["Cripto", CRYPTO_CODES],
 ];
+
+/** Category label for an asset code, e.g. "usd" -> "Valute de bază". */
+function categoryOf(code) {
+  const c = String(code).toLowerCase();
+  const found = CATEGORIES.find(([, codes]) => codes.includes(c));
+  return found ? found[0] : "Alte valute";
+}
+
+const categoryRank = (code) =>
+  CATEGORIES.findIndex(([, codes]) => codes.includes(String(code).toLowerCase()));
 
 const $ = (id) => document.getElementById(id);
 const up = (code) => String(code).toUpperCase();
@@ -104,7 +118,7 @@ function optionTag(code, selected) {
 }
 
 function fillGroupedSelect(select, selected, exclude = null) {
-  select.innerHTML = ASSET_GROUPS.map(([label, codes]) => {
+  select.innerHTML = CATEGORIES.map(([label, codes]) => {
     const options = codes
       .filter((code) => up(code) !== exclude)
       .map((code) => optionTag(code, selected))
@@ -154,7 +168,9 @@ function renderSummary() {
 function renderHoldings() {
   const ref = wallet.reference;
   const totals = holdings(wallet);
-  const codes = Object.keys(totals).sort();
+  const codes = Object.keys(totals).sort(
+    (a, b) => categoryRank(a) - categoryRank(b) || a.localeCompare(b)
+  );
 
   $("holdings-empty").hidden = codes.length > 0;
   $("holdings").innerHTML = codes
@@ -166,6 +182,7 @@ function renderHoldings() {
       const c = esc(code);
       return `<tr>
         <td>${c}</td>
+        <td>${esc(categoryOf(code))}</td>
         <td class="num">${fmtAmount(amount)}</td>
         <td class="num">${valueText}</td>
         <td class="num">
@@ -254,7 +271,14 @@ async function autoFillBuyPrice() {
 
   const token = ++buyPriceToken;
   hint.textContent = "Caut cursul pentru această zi…";
-  const rate = asset === currency ? 1 : await fetchHistoricalRate(asset, currency, date);
+  let rate = asset === currency ? 1 : await fetchHistoricalRate(asset, currency, date);
+  let usedLatest = false;
+
+  // Today's rate is not always published yet: fall back to the latest available one.
+  if (rate === null && asset !== currency && date === today()) {
+    rate = await fetchLatestRate(asset, currency);
+    usedLatest = rate !== null;
+  }
   if (token !== buyPriceToken || buyPriceEdited) return;
 
   if (rate === null) {
@@ -262,7 +286,9 @@ async function autoFillBuyPrice() {
     hint.textContent = "Nu am curs pentru această dată. Introdu prețul manual.";
   } else {
     priceInput.value = fmtRate(rate);
-    hint.textContent = `Curs din ${date}: 1 ${up(asset)} = ${fmtRate(rate)} ${up(currency)}. Îl poți modifica.`;
+    hint.textContent = usedLatest
+      ? `Cursul de azi nu e disponibil încă. Am folosit ultimul curs disponibil: 1 ${up(asset)} = ${fmtRate(rate)} ${up(currency)}. Îl poți modifica.`
+      : `Curs din ${date}: 1 ${up(asset)} = ${fmtRate(rate)} ${up(currency)}. Îl poți modifica.`;
   }
 }
 

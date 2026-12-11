@@ -36,6 +36,11 @@
   </svg>
 
   <main class="card">
+    <nav class="top-nav" aria-label="Pagini">
+      <a href="index.html" class="top-nav-link active" aria-current="page">Convertor</a>
+      <a href="wallet.html" class="top-nav-link">Portofel investițional</a>
+    </nav>
+
     <h1>Currency Exchange</h1>
 
     <form id="converter" class="converter" autocomplete="off">
@@ -127,8 +132,6 @@
 
     <!-- Hard error message (no data and no cache) -->
     <p id="error" class="error" role="alert" hidden></p>
-
-    <p class="nav-link"><a href="wallet.html">Portofel investițional →</a></p>
   </main>
 
   <!-- config.js is imported by script.js; serve this page over http:// (e.g. Live Server) -->

@@ -641,3 +641,31 @@ select:focus {
   .quick-btn { min-width: calc(50% - 0.25rem); }
   .fav-chip { min-width: calc(50% - 0.25rem); }
 }
+
+/* ---------- Top navigation (Convertor / Portofel) ---------- */
+.top-nav {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.top-nav-link {
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background var(--ease);
+}
+
+.top-nav-link:hover { background: rgba(255, 255, 255, 0.16); }
+
+.top-nav-link.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-contrast);
+}
